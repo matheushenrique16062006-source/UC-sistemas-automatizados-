@@ -1,6 +1,6 @@
 # TP10 - Modbus, OPC UA e MQTT
 
-**Autor: matheus henrique · RA: 824136558
+**Autor: Matheus Henrique Vieira da Silva · RA: 824136558**
 
 ## Entrega
 
