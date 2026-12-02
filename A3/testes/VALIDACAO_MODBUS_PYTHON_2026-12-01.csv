@@ -1,0 +1,13 @@
+﻿ID;Cenario;Ambiente;Resultado;Observacao;Limites
+T01;Partida só com StartCmd;CLP virtual Python via Modbus TCP (loopback);Aprovado neste ambiente;"sem partida: A=0, B=0; após pulso: A=1, B=0, Filling=1, Level=12.6";
+T02;Parada em 80%;CLP virtual Python via Modbus TCP (loopback);Aprovado neste ambiente;após 53 scans extras: Level=80.2, A=0, B=0, Filling=0, Cycles=1;
+T03;Revezamento A/B;CLP virtual Python via Modbus TCP (loopback);Aprovado neste ambiente;"fim ciclo 1: PreferB=1, Cycles=1; no ciclo 2: A=0, B=1, Level=21.2";
+T04;Falha preferida A;CLP virtual Python via Modbus TCP (loopback);Aprovado neste ambiente;"antes A=1; depois A=0, B=1, Alarm=0";
+T05;Duas bombas indisponíveis;CLP virtual Python via Modbus TCP (loopback);Aprovado neste ambiente;A=0, B=0, Alarm=1, Filling=0;
+T07;Reset sem partida;CLP virtual Python via Modbus TCP (loopback);Aprovado neste ambiente;"alarme antes=1; após reset: Alarm=0, A=0, RestartRequired=1; após novo Start: A=1";
+T08;Nível ≥95%;CLP virtual Python via Modbus TCP (loopback);Aprovado neste ambiente;nível forçado em memória do modelo a 95%: Alarm=1, A=0, B=0;"Nível injetado diretamente no modelo de teste; não é escrita Modbus nem execução no Rungs Studio."
+T09;Fonte sem água;CLP virtual Python via Modbus TCP (loopback);Aprovado neste ambiente;SourceOK=0: Alarm=1, A=0, B=0;
+T10;Intertravamento;CLP virtual Python via Modbus TCP (loopback);Aprovado neste ambiente;"amostradas 145 varreduras de enchimento em 3 ciclos; sobreposições A&B=0";Amostragem por varredura do modelo Python, não prova formal de todas as trajetórias possíveis.
+T11;250 scans com taxa alterada;CLP virtual Python via Modbus TCP (loopback);Aprovado neste ambiente;modelo de teste alterado para ganho de 0,2 ponto percentual/scan: FillScans=0, Alarm=1, A=0, Filling=0;"Executado com modificação temporária na função step() do modelo de teste; não representa o pacote padrão e NÃO valida o Ladder."
+T12;Contadores;CLP virtual Python via Modbus TCP (loopback);Aprovado neste ambiente;"após início: StartsA=1; ciclo1: Cycles=1; ciclo2: StartsA=1, StartsB=1, Cycles=2";
+T13;Reset e Start simultâneos;CLP virtual Python via Modbus TCP (loopback);Aprovado neste ambiente;Reset=1 StartCmd=1: Alarm=1, RestartRequired=1, PumpA=0, PumpB=0;

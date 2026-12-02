@@ -1,0 +1,21 @@
+VALIDAÇÃO AUTOMATIZADA DO CLP VIRTUAL PYTHON + MODBUS TCP
+Data: 2026-12-01
+Cenários: 12/12 aprovados no ambiente de teste.
+
+ATENÇÃO: Estes resultados NÃO são execução/validação do programa .rungs no Rungs Studio.
+A matriz MATRIZ_VALIDACAO_CLP.csv original foi mantida sem alterações. T06 é o único marcado aprovado no Rungs Studio.
+T08 usa injeção de nível em memória do teste. T11 altera temporariamente a taxa no modelo de teste.
+T10 é observação por scans, não prova formal.
+
+T01: Aprovado neste ambiente — sem partida: A=0, B=0; após pulso: A=1, B=0, Filling=1, Level=12.6
+T02: Aprovado neste ambiente — após 53 scans extras: Level=80.2, A=0, B=0, Filling=0, Cycles=1
+T03: Aprovado neste ambiente — fim ciclo 1: PreferB=1, Cycles=1; no ciclo 2: A=0, B=1, Level=21.2
+T04: Aprovado neste ambiente — antes A=1; depois A=0, B=1, Alarm=0
+T05: Aprovado neste ambiente — A=0, B=0, Alarm=1, Filling=0
+T07: Aprovado neste ambiente — alarme antes=1; após reset: Alarm=0, A=0, RestartRequired=1; após novo Start: A=1
+T08: Aprovado neste ambiente — nível forçado em memória do modelo a 95%: Alarm=1, A=0, B=0
+T09: Aprovado neste ambiente — SourceOK=0: Alarm=1, A=0, B=0
+T10: Aprovado neste ambiente — amostradas 145 varreduras de enchimento em 3 ciclos; sobreposições A&B=0
+T11: Aprovado neste ambiente — modelo de teste alterado para ganho de 0,2 ponto percentual/scan: FillScans=0, Alarm=1, A=0, Filling=0
+T12: Aprovado neste ambiente — após início: StartsA=1; ciclo1: Cycles=1; ciclo2: StartsA=1, StartsB=1, Cycles=2
+T13: Aprovado neste ambiente — Reset=1 StartCmd=1: Alarm=1, RestartRequired=1, PumpA=0, PumpB=0

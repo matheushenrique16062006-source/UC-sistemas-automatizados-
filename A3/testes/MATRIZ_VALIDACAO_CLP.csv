@@ -1,0 +1,14 @@
+﻿ID;Cenario;Estado;Resultado observado;Evidencia
+T01;Partida somente com StartCmd;Pendente PLC;;
+T02;Parada em 80%;Pendente PLC revisado;;
+T03;Alternancia A/B;Pendente PLC revisado;;
+T04;Falha da bomba preferida;Pendente PLC revisado;;
+T05;Falha simultanea das duas bombas;Pendente PLC revisado;;
+T06;Emergencia durante enchimento;Aprovado no simulador;"Scan 53→54; PumpA 1→0; Alarm 0→1; Filling 1→0; Level 63,30 constante";EV08 e EV09
+T07;Reset sem partida automatica;Pendente PLC revisado;;
+T08;Nivel >=95%;Pendente PLC revisado;;
+T09;Fonte de agua indisponivel;Pendente PLC revisado;;
+T10;Intertravamento A e B;Pendente PLC revisado;;
+T11;Limite de 250 varreduras;Pendente PLC;;
+T12;Contadores de ciclos e partidas;Pendente PLC;;
+T13;Reset e Start simultaneos;Pendente PLC;;

@@ -1,0 +1,10 @@
+﻿ID;Teste;Origem;Observacao
+EV01;Inicializacao e nivel;Historica;Captura da versao anterior
+EV02;Parada em 80%;Historica;Captura da versao anterior
+EV03;Bomba B em enchimento;Historica;Captura da versao anterior
+EV04;Transferencia para A;Historica;Captura da versao anterior
+EV05;Emergencia;Historica;Captura da versao anterior
+EV06;Reset;Historica;Captura da versao anterior
+EV07;Nivel critico 96%;Historica;Captura da versao anterior
+EV08;T06 antes;PLC Simulator Online;"Scan 53; bomba A ligada"
+EV09;T06 depois;PLC Simulator Online;"Scan 54; alarme ativo e bombas desligadas"

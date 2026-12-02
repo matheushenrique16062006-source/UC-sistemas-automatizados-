@@ -1,0 +1,22 @@
+Endereço Modbus (offset 0),Variável,Direção,Tipo,Descrição
+0,Auto,Comando,BOOL em INT 0/1,Habilita automático
+1,EmergencyOK,Comando,BOOL em INT 0/1,1=Emergência liberada
+2,SourceOK,Comando,BOOL em INT 0/1,1=Água na origem
+3,PumpA_OK,Comando,BOOL em INT 0/1,1=Bomba A disponível
+4,PumpB_OK,Comando,BOOL em INT 0/1,1=Bomba B disponível
+5,StartCmd,Comando por pulso,BOOL em INT 0/1,Partida
+6,Reset,Comando por pulso,BOOL em INT 0/1,Limpa alarme se seguro
+7,DrainCmd,Comando,BOOL em INT 0/1,Consumo
+8,EnableIn,Comando,BOOL em INT 0/1,Permite execução
+20,Level_x10,Leitura,INT,Nível em décimos de porcento
+21,PumpA,Leitura,INT 0/1,Bomba A ligada
+22,PumpB,Leitura,INT 0/1,Bomba B ligada
+23,Alarm,Leitura,INT 0/1,Alarme memorizado
+24,Filling,Leitura,INT 0/1,Enchimento em curso
+25,PreferB,Leitura,INT 0/1,Preferência próxima bomba
+26,Cycles,Leitura,INT,Ciclos completos
+27,StartsA,Leitura,INT,Partidas bomba A
+28,StartsB,Leitura,INT,Partidas bomba B
+29,FillScans,Leitura,INT,Varreduras no enchimento
+30,RestartRequired,Leitura,INT 0/1,Partida obrigatória
+31,ScanCount,Leitura,INT,Varreduras totais

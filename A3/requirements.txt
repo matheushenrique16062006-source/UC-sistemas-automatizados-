@@ -1,0 +1,1 @@
+# Simulacao e testes: somente biblioteca padrao do Python 3.10+

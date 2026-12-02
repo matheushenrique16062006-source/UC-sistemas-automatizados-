@@ -1,0 +1,11 @@
+A3 — ENTREGA FINAL
+
+1. Ladder online: https://studio.rungs.dev/zGzuG3AZ
+2. Interface visual: abra simulador/index.html no Chrome ou Edge.
+3. Interface alternativa: abra simulador/IHM_Tanque_A3.html.
+4. Apresentação final: apresentacao/Apresentacao_Final_A3_Reservatorio.pptx.
+5. Relatório, testes e evidências nas respectivas pastas.
+
+Para publicar: copie a pasta A3 para a raiz do repositório existente, sem substituir as atividades anteriores. GitHub Pages: Settings > Pages > Deploy from a branch > main > / (root). Após publicação, acesse https://matheushenrique16062006-source.github.io/UC-sistemas-automatizados-/A3/simulador/ . Este endereço é previsto, ainda não verificado.
+
+Os simuladores HTML funcionam separadamente do Rungs Studio.

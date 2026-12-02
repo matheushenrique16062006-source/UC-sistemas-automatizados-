@@ -1,0 +1,7 @@
+flowchart LR
+ I["Entradas: Auto, StartCmd, Reset, EmergencyOK, SourceOK, PumpA_OK, PumpB_OK, DrainCmd"] --> C["CLP / Logica Ladder"]
+ C --> A["Comando Bomba A"]
+ C --> B["Comando Bomba B"]
+ C --> AL["Alarm / CanRun"]
+ C --> L["Nivel simulado: Level"]
+ L --> C

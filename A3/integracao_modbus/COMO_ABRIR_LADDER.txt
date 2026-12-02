@@ -1,0 +1,10 @@
+VERSAO 2.3 - LADDER COM CORES E PULSACAO
+
+1. Extraia TODO o ZIP em uma pasta nova.
+2. Execute INICIAR_LADDER_ANIMADO.bat (nao use o bat antigo).
+3. Abra http://127.0.0.1:8878/#ladder-panel
+4. Clique em Executar (local) e Partida (pulso).
+5. Escolha Redes 19-26 e acompanhe as bombas. Contatos verdadeiros ficam verdes e pulsam.
+6. Para reduzir movimentos, use Pausar; se o Windows ou navegador estiver com movimentos reduzidos, a animacao pode ser desativada pela acessibilidade.
+
+A cor representa estados conhecidos das variaveis, e NAO execucao instrucao-por-instrucao de um CLP fisico.

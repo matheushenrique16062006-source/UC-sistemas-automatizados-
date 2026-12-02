@@ -1,0 +1,186 @@
+version: 6
+origin: studio
+aoi:
+  name: Tanque_A3_Final
+  description: 'A3: controle automatico de reservatorio com duas bombas alternadas,
+    reserva e protecao de nivel'
+  parameters:
+  - name: EnableIn
+    dataType: BOOL
+    usage: input
+    defaultValue: 1
+    description: Enable Input - System Defined Parameter
+  - name: EnableOut
+    dataType: BOOL
+    usage: output
+    description: Enable Output - System Defined Parameter
+  - name: Auto
+    description: Modo automatico habilitado
+    usage: input
+    dataType: BOOL
+    defaultValue: 1
+  - name: EmergencyOK
+    description: Emergencia liberada (1 = seguro)
+    usage: input
+    dataType: BOOL
+    defaultValue: 1
+  - name: SourceOK
+    description: Agua disponivel na origem
+    usage: input
+    dataType: BOOL
+    defaultValue: 1
+  - name: PumpA_OK
+    description: Bomba A disponivel
+    usage: input
+    dataType: BOOL
+    defaultValue: 1
+  - name: PumpB_OK
+    description: Bomba B disponivel
+    usage: input
+    dataType: BOOL
+    defaultValue: 1
+  - name: StartCmd
+    description: Pulso manual de partida ou repartida
+    usage: input
+    dataType: BOOL
+    defaultValue: 0
+  - name: Reset
+    description: Reconhecer alarme quando condicao segura
+    usage: input
+    dataType: BOOL
+  - name: DrainCmd
+    description: Consumo de agua do reservatorio
+    usage: input
+    dataType: BOOL
+  - name: Level
+    description: Nivel simulado 0 a 100 por cento
+    usage: output
+    dataType: REAL
+    defaultValue: 10.0
+  - name: PumpA
+    description: Comando da bomba A
+    usage: output
+    dataType: BOOL
+  - name: PumpB
+    description: Comando da bomba B
+    usage: output
+    dataType: BOOL
+  - name: Alarm
+    description: Falha de seguranca memorizada
+    usage: output
+    dataType: BOOL
+  - name: Filling
+    description: Ciclo de enchimento em andamento
+    usage: output
+    dataType: BOOL
+  - name: PreferB
+    description: Bomba preferida no proximo ciclo
+    usage: output
+    dataType: BOOL
+  - name: Cycles
+    dataType: DINT
+    usage: output
+    defaultValue: 0
+  - name: StartsA
+    dataType: DINT
+    usage: output
+    defaultValue: 0
+  - name: StartsB
+    dataType: DINT
+    usage: output
+    defaultValue: 0
+  - name: FillScans
+    dataType: DINT
+    usage: output
+    defaultValue: 0
+  localTags:
+  - name: FillRate
+    description: Ganho de nivel por varredura com uma bomba
+    dataType: REAL
+    defaultValue: 1.3
+  - name: DrainRate
+    description: Consumo por varredura
+    dataType: REAL
+    defaultValue: 0.9
+  - name: HighEdge
+    description: Pulso de nivel maximo ao final de ciclo
+    dataType: BOOL
+  - name: WasFilling
+    description: Memoria do ciclo da varredura anterior
+    dataType: BOOL
+  - name: ChosenA
+    description: Bomba A selecionada no ciclo
+    dataType: BOOL
+  - name: ChosenB
+    description: Bomba B selecionada no ciclo
+    dataType: BOOL
+  - name: PrevPreferB
+    description: Copia da preferencia para alternancia segura
+    dataType: BOOL
+  - name: CanRun
+    description: Permissivos de operacao
+    dataType: BOOL
+  - name: PumpAvailable
+    description: Pelo menos uma bomba disponivel
+    dataType: BOOL
+  - name: RestartRequired
+    description: Bloqueio ate autorizacao manual de partida
+    dataType: BOOL
+    defaultValue: 1
+  - name: StartReleased
+    description: Entrada StartCmd liberada para novo pulso
+    dataType: BOOL
+  - name: PrevA
+    dataType: BOOL
+    defaultValue: 0
+  - name: PrevB
+    dataType: BOOL
+    defaultValue: 0
+  routines:
+    Logic:
+      type: ld
+      content: |-
+        XIC(EnableIn)OTE(EnableOut);
+        [XIC(PumpA_OK),XIC(PumpB_OK)]OTE(PumpAvailable);
+        GE(Level,95.0)OTL(Alarm);
+        GE(FillScans,250)OTL(Alarm);
+        XIO(EmergencyOK)OTL(Alarm);
+        XIO(SourceOK)OTL(Alarm);
+        XIO(PumpAvailable)OTL(Alarm);
+        XIC(Alarm)OTL(RestartRequired);
+        XIO(Auto)OTL(RestartRequired);
+        XIO(EnableIn)OTL(RestartRequired);
+        XIC(Reset)XIO(StartCmd)XIC(EmergencyOK)XIC(SourceOK)XIC(PumpAvailable)LT(Level,80.0)OTU(Alarm);
+        XIO(StartCmd)OTL(StartReleased);
+        XIC(StartCmd)XIO(Reset)XIC(StartReleased)XIC(Auto)XIC(EnableIn)XIC(EmergencyOK)XIC(SourceOK)XIC(PumpAvailable)XIO(Alarm)LT(Level,80.0)OTU(RestartRequired);
+        XIC(StartCmd)OTU(StartReleased);
+        XIC(EnableIn)XIC(Auto)XIC(EmergencyOK)XIC(SourceOK)XIC(PumpAvailable)XIO(Alarm)XIO(RestartRequired)LT(Level,95.0)OTE(CanRun);
+        XIO(CanRun)OTU(Filling);
+        GE(Level,80.0)OTU(Filling);
+        XIC(CanRun)LE(Level,20.0)OTL(Filling);
+        OTU(ChosenA);
+        OTU(ChosenB);
+        XIC(Filling)XIO(PreferB)XIC(PumpA_OK)OTL(ChosenA);
+        XIC(Filling)XIC(PreferB)XIC(PumpB_OK)OTL(ChosenB);
+        XIC(Filling)XIO(PumpA_OK)XIC(PumpB_OK)OTL(ChosenB);
+        XIC(Filling)XIO(PumpB_OK)XIC(PumpA_OK)OTL(ChosenA);
+        XIC(CanRun)XIC(ChosenA)XIO(ChosenB)OTE(PumpA);
+        XIC(CanRun)XIC(ChosenB)XIO(ChosenA)OTE(PumpB);
+        XIC(PumpA)XIO(PrevA)ADD(StartsA,1,StartsA);
+        XIC(PumpB)XIO(PrevB)ADD(StartsB,1,StartsB);
+        XIC(PumpA)OTE(PrevA);
+        XIC(PumpB)OTE(PrevB);
+        XIC(Filling)ADD(FillScans,1,FillScans);
+        XIO(Filling)MOVE(0,FillScans);
+        XIC(PumpA)ADD(Level,FillRate,Level);
+        XIC(PumpB)ADD(Level,FillRate,Level);
+        GT(Level,100.0)MOVE(100.0,Level);
+        LT(Level,0.0)MOVE(0.0,Level);
+        XIC(PreferB)OTE(PrevPreferB);
+        XIC(WasFilling)XIO(Filling)GE(Level,80.0)OTE(HighEdge);
+        XIC(HighEdge)ADD(Cycles,1,Cycles);
+        XIC(HighEdge)XIO(PrevPreferB)OTL(PreferB);
+        XIC(HighEdge)XIC(PrevPreferB)OTU(PreferB);
+        XIC(Filling)OTE(WasFilling);
+        XIC(DrainCmd)SUB(Level,DrainRate,Level);
+        LT(Level,0.0)MOVE(0.0,Level)

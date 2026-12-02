@@ -1,0 +1,12 @@
+flowchart TD
+ S0["S0 - Espera / bombas desligadas"] -->|StartCmd e permissivos e nivel <=20%| S1["S1 - Enchimento: selecionar bomba preferida"]
+ S1 -->|Bomba preferida indisponivel| S2["S2 - Comutar para reserva"]
+ S2 -->|Reserva disponivel| S1
+ S1 -->|Nivel >=80%| S3["S3 - Parar e alternar preferencia"]
+ S3 -->|Novo ciclo: nivel <=20%| S1
+ S3 -->|Aguardar| S0
+ S0 -->|Falha| SF["SF - Alarme / bloqueio"]
+ S1 -->|Emergencia, nivel >=95%, fonte ausente ou ambas indisponiveis| SF
+ S2 -->|Ambas indisponiveis| SF
+ SF -->|Condicao segura + Reset| SR["SR - Exigir novo StartCmd"]
+ SR -->|Nova autorizacao| S0

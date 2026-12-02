@@ -1,0 +1,31 @@
+test_01_sem_partida_automatica (testes_controle.Teste.test_01_sem_partida_automatica) ... ok
+test_02_bomba_a_primeiro_ciclo (testes_controle.Teste.test_02_bomba_a_primeiro_ciclo) ... ok
+test_03_selo_apos_minimo (testes_controle.Teste.test_03_selo_apos_minimo) ... ok
+test_04_maximo_desliga (testes_controle.Teste.test_04_maximo_desliga) ... ok
+test_05_alternancia (testes_controle.Teste.test_05_alternancia) ... ok
+test_06_fallback_b (testes_controle.Teste.test_06_fallback_b) ... ok
+test_07_ambas_indisponiveis (testes_controle.Teste.test_07_ambas_indisponiveis) ... ok
+test_08_critico (testes_controle.Teste.test_08_critico) ... ok
+test_09_stop (testes_controle.Teste.test_09_stop) ... ok
+test_10_emergencia (testes_controle.Teste.test_10_emergencia) ... ok
+test_11_sensores_incoerentes (testes_controle.Teste.test_11_sensores_incoerentes) ... ok
+test_12_fonte_indisponivel (testes_controle.Teste.test_12_fonte_indisponivel) ... ok
+test_13_timeout (testes_controle.Teste.test_13_timeout) ... ok
+test_14_reset_sem_repartida (testes_controle.Teste.test_14_reset_sem_repartida) ... ok
+test_15_nao_reparte_com_start_seguro (testes_controle.Teste.test_15_nao_reparte_com_start_seguro) ... ok
+test_16_nao_duas_bombas (testes_controle.Teste.test_16_nao_duas_bombas) ... ok
+test_both (testes_varredura.TestScan.test_both) ... ok
+test_cycle (testes_varredura.TestScan.test_cycle) ... ok
+test_emergency (testes_varredura.TestScan.test_emergency) ... ok
+test_exclusion (testes_varredura.TestScan.test_exclusion) ... ok
+test_failover (testes_varredura.TestScan.test_failover) ... ok
+test_high (testes_varredura.TestScan.test_high) ... ok
+test_reset (testes_varredura.TestScan.test_reset) ... ok
+test_source (testes_varredura.TestScan.test_source) ... ok
+test_start (testes_varredura.TestScan.test_start) ... ok
+test_timeout (testes_varredura.TestScan.test_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.002s
+
+OK
